@@ -36,7 +36,69 @@
 body.full-width-off #header,body.full-width-off #wrapper-content{max-width:none!important;width:100%!important}
 .content-wrap,.wsite-footer{max-width:none!important;padding-left:clamp(20px,5vw,96px)!important;padding-right:clamp(20px,5vw,96px)!important}
 img{max-width:100%;height:auto}
-</style><style id="mobile-readability">
+</style><style id="hp-layout">
+/* Home page layout — groups existing content into clean sections */
+.hp{max-width:1120px;margin:0 auto}
+.hp .wsite-image{margin:0!important;padding:0!important}
+.hp .wsite-image img{display:block;margin:0 auto!important;max-width:100%!important;height:auto!important}
+.hp .wsite-image div{display:none}            /* empty Weebly caption holders */
+.hp section{margin:0}
+
+/* 1. Banner — full content width, whole image */
+.hp-hero .wslide,.hp-hero .wslide .wslide-content,.hp-hero .wslide .wslide-content-inner,.hp-hero .wslide .wslide-slides,.hp-hero .wslide .wslide-slide{position:relative!important;width:100%!important;height:auto!important;left:0!important;top:0!important;margin:0!important}
+.hp-hero .wslide .wslide-slide-inner1,.hp-hero .wslide .wslide-slide-inner2{position:static!important;width:100%!important;height:auto!important}
+.hp-hero .wslide img{width:100%!important;height:auto!important;max-width:none!important;display:block;float:none!important;position:static!important;margin:0!important}
+.hp-hero .wslide-slide:not(:first-child){display:none!important}
+.hp-hero .wslide{border-radius:10px;overflow:hidden}
+
+/* 2. Intro — portrait + continuous bio */
+.hp-intro{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start;padding:56px 0 48px}
+.hp-portrait{position:sticky;top:110px}
+.hp-portrait img{width:100%!important;border-radius:8px}
+.hp-bio .paragraph{margin:0 0 1.2em!important;line-height:1.75!important;max-width:760px}
+.hp-bio .paragraph:first-child{font-size:1.18em;line-height:1.6!important;color:#333;padding-bottom:1em;border-bottom:1px solid #e6e6e6;margin-bottom:1.4em!important}
+
+/* 3. Highlights — four equal cards */
+.hp-news{border-top:1px solid #e6e6e6;padding:44px 0 48px}
+.hp-label{text-align:center!important;margin:0 0 28px!important;letter-spacing:.04em}
+.hp-news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch;max-width:980px;margin:0 auto}
+.hp-card{display:flex;flex-direction:column;justify-content:flex-start;background:#fff;border:1px solid #ececec;border-radius:10px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.04);transition:box-shadow .2s,transform .2s}
+.hp-card:hover{box-shadow:0 6px 22px rgba(0,0,0,.09);transform:translateY(-2px)}
+.hp-card img{width:100%!important;border-radius:6px}
+.hp-card-video>div:last-child{text-align:center!important;margin-top:12px}
+.hp-card-video .wsite-button{margin:0!important}
+.hp-card-video>div:last-child>div{display:none}  /* spacer divs around the button */
+
+/* 4. Research / Service / Teaching — matching cards */
+.hp-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid #e6e6e6;padding:48px 0 24px}
+.hp-area{display:flex;flex-direction:column}
+.hp-area .wsite-image{height:230px;display:flex!important;align-items:center;justify-content:center;background:#f4f4f4;border-radius:10px;overflow:hidden}
+.hp-area .wsite-image>a{display:flex;align-items:center;justify-content:center;height:100%;width:100%}
+.hp-area .wsite-image img{max-height:230px!important;width:auto!important;max-width:100%!important;object-fit:contain}
+.hp-area h2{text-align:center!important;margin:20px 0 12px!important}
+.hp-area .paragraph{line-height:1.7!important;text-align:left}
+
+/* Tablet */
+@media (max-width:1023px){
+  .hp-intro{grid-template-columns:240px minmax(0,1fr);gap:36px}
+  .hp-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hp-areas{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .hp-area .wsite-image{height:190px}.hp-area .wsite-image img{max-height:190px!important}
+}
+/* Phones */
+@media (max-width:767px){
+  .hp-hero .wslide{border-radius:8px}
+  .hp-intro{grid-template-columns:1fr;gap:24px;padding:28px 0 32px}
+  .hp-portrait{position:static;max-width:250px;margin:0 auto}
+  .hp-bio .paragraph:first-child{font-size:1.08em;text-align:center}
+  .hp-news{padding:32px 0 36px}
+  .hp-news-grid{grid-template-columns:1fr;gap:18px}
+  .hp-card:hover{transform:none}
+  .hp-areas{grid-template-columns:1fr;gap:36px;padding:36px 0 16px}
+  .hp-area .wsite-image{height:210px}.hp-area .wsite-image img{max-height:210px!important}
+}
+</style>
+<style id="mobile-readability">
 /* Mobile readability layer — phones only (≤767px). Desktop and tablet layouts are untouched. */
 @media (max-width:767px){
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -202,130 +264,51 @@ img{max-width:100%;height:auto}
 </ul></div>
  <div id=main-content style=padding-top:125px>
  <div id=main-wrap class=content-wrap><div id=wsite-content class="wsite-elements wsite-not-footer">
- <div><div style=height:20px;overflow:hidden></div>
-<div id=247837126853889972-slideshow class=wslide><table class=wslide-main><tbody><tr><td><div class="wslide-content disable-user-select" style=height:538px>&nbsp;<div class=wslide-content-inner><div class=wslide-slides><div class=wslide-slide><div class=wslide-slide-inner1><div class=wslide-slide-inner2 style=width:957px;left:-479px;top:-237px><img src="assets/76e6d1a86531159b.png" style=width:957px></div></div></div></div></div><div class="wslide-overlay-top-left disable-user-select" style=padding-top:32px;padding-left:0px></div><div class="wslide-overlay-top-right disable-user-select" style=padding-top:32px;padding-right:0px></div><div class="wslide-overlay-left disable-user-select" style=padding-left:0px></div><div class="wslide-overlay-right disable-user-select" style=padding-right:0px></div></div></table></div>
-
-<div style=height:20px;overflow:hidden></div></div>
-<div><div class=wsite-multicol><div class=wsite-multicol-table-wrap style=margin:0-20px>
- <table class=wsite-multicol-table>
- <tbody class=wsite-multicol-tbody>
- <tr class=wsite-multicol-tr>
- <td class=wsite-multicol-col style="width:25.865384615385%;padding:0 20px">
- 
- 
-<div><div class="wsite-image wsite-image-border-border-width:0" style=padding-top:10px;padding-bottom:10px;margin-left:0px;margin-right:0px;text-align:left>
+<div class="hp"><section class="hp-hero"><div id="247837126853889972-slideshow" class="wslide"><table class="wslide-main"><tbody><tr><td><div class="wslide-content disable-user-select" style="height:538px">&nbsp;<div class="wslide-content-inner"><div class="wslide-slides"><div class="wslide-slide"><div class="wslide-slide-inner1"><div class="wslide-slide-inner2" style="width:957px;left:-479px;top:-237px"><img src="assets/76e6d1a86531159b.png" style="width:957px"></div></div></div></div></div><div class="wslide-overlay-top-left disable-user-select" style="padding-top:32px;padding-left:0px"></div><div class="wslide-overlay-top-right disable-user-select" style="padding-top:32px;padding-right:0px"></div><div class="wslide-overlay-left disable-user-select" style="padding-left:0px"></div><div class="wslide-overlay-right disable-user-select" style="padding-right:0px"></div></div></td></tr></tbody></table></div></section><section class="hp-intro"><div class="hp-portrait"><div><div class="wsite-image wsite-image-border-border-width:0" style="padding-top:10px;padding-bottom:10px;margin-left:0px;margin-right:0px;text-align:left">
 <a>
-<img src="assets/9cd04bc5c3cb969d.jpg" alt=Picture style=width:auto;max-width:100%>
+<img src="assets/9cd04bc5c3cb969d.jpg" alt="Picture" style="width:auto;max-width:100%">
 </a>
-<div style=display:block;font-size:90%></div>
-</div></div>
- 
- </td> <td class=wsite-multicol-col style="width:74.134615384615%;padding:0 20px">
- 
- 
-<div class=paragraph><font size=4>I am <a href=https://news.smu.edu.sg/news/2022/11/18/smu-appoints-communication-and-technology-professor-lim-sun-sun-inaugural-vice target=_blank>Vice President, Partnerships and Engagement</a> at the <a href=http://www.smu.edu.sg/ target=_blank>Singapore Management University</a> where I am concurrently Professor of Communication&nbsp;and Technology at its <a href=https://cis.smu.edu.sg/ target=_blank>College of Integrative Studies</a>.&nbsp;<br></font></div>
-<div><div class="wsite-image wsite-image-border-none" style=padding-top:10px;padding-bottom:10px;margin-left:0px;margin-right:10px;text-align:left>
-<a href=https://news.smu.edu.sg/news/2022/11/18/smu-appoints-communication-and-technology-professor-lim-sun-sun-inaugural-vice target=_blank>
-<img src=assets/5c2446a75f0e5807.png alt=Picture style=width:auto;max-width:100%>
+<div style="display:block;font-size:90%"></div>
+</div></div></div><div class="hp-bio"><div class="paragraph"><font size="4">I am <a href="https://news.smu.edu.sg/news/2022/11/18/smu-appoints-communication-and-technology-professor-lim-sun-sun-inaugural-vice" target="_blank">Vice President, Partnerships and Engagement</a> at the <a href="http://www.smu.edu.sg/" target="_blank">Singapore Management University</a> where I am concurrently Professor of Communication&nbsp;and Technology at its <a href="https://cis.smu.edu.sg/" target="_blank">College of Integrative Studies</a>.&nbsp;<br></font></div><div class="paragraph"><span><font size="4"><br>​From 2017-2022 I was&nbsp;Professor of Communication &amp; Technology and Head of Cluster (Dean) of&nbsp;Humanities, Arts and Social Sciences at the Singapore University of Technology and Design. From 2003 to 2016, I was Assistant then Associate Professor at the Department of Communications &amp; New Media; and from 2014 to 2016, Assistant Dean for Research at the Faculty of Arts &amp; Social Sciences, National University of Singapore.&nbsp;</font></span>​</div><div class="paragraph">​<font size="4">With the world around us digitalising so rapidly, heralding transformations that are both subtle and dramatic, I am passionate about studying the social impact of technology.&nbsp; My research focuses on <strong>technology domestication</strong> by families and young people, <strong>AI ethics</strong> and the <strong>future of work</strong>.&nbsp;</font><br><br><font size="4">Most recently, I authored <em><a href="https://www.amazon.com/Transcendent-Parenting-Raising-Children-Communication/dp/0190664320/ref=tmm_pap_swatch_0?_encoding=UTF8&amp;qid=1567632432&amp;sr=1-1" target="_blank">Transcendent Parenting: Raising Children in the Digital Age</a></em>&nbsp;</font><font size="4">(Oxford University Press, 2020) and co-edited <em><a href="https://global.oup.com/academic/product/the-oxford-handbook-of-mobile-communication-and-society-9780190864385?cc=sg&amp;lang=en&amp;fbclid=IwAR2D-b2gjdtBmBJdQ6KT49ICQmnucTCgjhP9upodWNJhRGMMwMJ2zjWqssg#" target="_blank">The Oxford Handbook of Mobile Communication and Society</a></em>&nbsp;</font><font size="4">&nbsp;(Oxford University Press, 2020). My other books include <em><a href="https://www.springer.com/gp/book/9789401774390" target="_blank">Mobile Communication and the Family: Asian Experiences in Technology Domestication</a></em>&nbsp;</font><font size="4">&nbsp;(Springer, 2016) and <em><a href="https://www.amazon.com/Asian-Perspectives-Digital-Culture-Internationalizing/dp/113884232X" target="_blank">Asian Perspectives on Digital Culture: Emerging Phenomena, Enduring Concepts</a></em>&nbsp;</font><font size="4">(Routledge, 2016).&nbsp;I am an honouree of the <a href="https://news.smu.edu.sg/news/2024/03/12/smu-professor-sun-sun-lim-wins-asia-women-tech-leaders-award" target="_blank">Top 50 Asia Women Tech Leaders Award 2024</a> and the inaugural&nbsp;<a href="https://www.scs.org.sg/awards/about-sg100wit" target="_blank">Singapore 100 Women in Tech </a>&nbsp;list .&nbsp; I am also Fellow of the International Communication Association ad the Singapore Computer Society.&nbsp;</font><br><br><font size="4">​I am a firm believer in translating academic research for societal benefit and frequently share my expert opinion in print, broadcast and online media via interviews and op-eds in leading outlets including <em>Wall Street Journal</em>, <em>New York Times</em>, <em>Bloomberg</em>,&nbsp;<em>Scientific&nbsp;American</em>, <em>La Tribune</em>, <em>Guardian</em>, <em>South China Morning Post</em> and <em>Channel NewsAsia</em>. I write a monthly technology column in Singapore's broadsheet, <em>The Straits Times</em>. From 2018-2020, I served as a Nominated Member of Parliament in the&nbsp;<a href="https://www.parliament.gov.sg/home" target="_blank">13th Parliament of Singapore</a>&nbsp;where I advocated for clear guidelines governing the responsible use of AI, data sharing to promote societally-relevant research, greater support for women in tech and championed the enactment of digital rights for children.&nbsp;</font><br><font size="4">&nbsp;<br>I can be reached at&nbsp;<a href="mailto:sunsunlim@smu.edu.sg">sunsunlim@smu.edu.sg</a>&nbsp; and you can also visit my&nbsp;<a href="https://www.researchgate.net/profile/Sun_Sun_Lim" target="_blank">ResearchGate&nbsp;</a>,​&nbsp;<a href="https://sutd.academia.edu/SunSunLim" target="_blank">Academia</a>&nbsp;and&nbsp;<a href="https://orcid.org/0000-0002-7944-3116" target="_blank">ORCID</a>&nbsp;profile pages. &nbsp;​For my latest news, connect with me on&nbsp;<a href="https://www.linkedin.com/in/sun-sun-lim-4708a915?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BjzmBHrAZSIWmjCwdPHVP0Q%3D%3D" target="_blank">LinkedIn&nbsp;</a></font></div></div></section><section class="hp-news"><h2 class="wsite-content-title hp-label">Highlights</h2><div class="hp-news-grid"><div class="hp-card"><div><div class="wsite-image wsite-image-border-none" style="padding-top:10px;padding-bottom:10px;margin-left:0px;margin-right:10px;text-align:left">
+<a href="https://news.smu.edu.sg/news/2022/11/18/smu-appoints-communication-and-technology-professor-lim-sun-sun-inaugural-vice" target="_blank">
+<img src="assets/5c2446a75f0e5807.png" alt="Picture" style="width:auto;max-width:100%">
 </a>
-<div style=display:block;font-size:90%></div>
-</div></div>
-<div><div style=height:20px;overflow:hidden;width:100%></div>
-<hr class=styled-hr style=width:100%>
-<div style=height:20px;overflow:hidden;width:100%></div></div>
-<div><div class="wsite-image wsite-image-border-none" style=padding-top:10px;padding-bottom:10px;margin-left:0;margin-right:0;text-align:center>
+<div style="display:block;font-size:90%"></div>
+</div></div></div><div class="hp-card"><div><div class="wsite-image wsite-image-border-none" style="padding-top:10px;padding-bottom:10px;margin-left:0;margin-right:0;text-align:center">
 <a>
-<img src=assets/93f9937de58a7f3e.png alt=Picture style=width:643;max-width:100%>
+<img src="assets/93f9937de58a7f3e.png" alt="Picture" style="width:643;max-width:100%">
 </a>
-<div style=display:block;font-size:90%></div>
-</div></div>
-<div class=paragraph><span><font size=4><br>​From 2017-2022 I was&nbsp;Professor of Communication &amp; Technology and Head of Cluster (Dean) of&nbsp;Humanities, Arts and Social Sciences at the Singapore University of Technology and Design. From 2003 to 2016, I was Assistant then Associate Professor at the Department of Communications &amp; New Media; and from 2014 to 2016, Assistant Dean for Research at the Faculty of Arts &amp; Social Sciences, National University of Singapore.&nbsp;</font></span>​</div>
-<div><div class=wsite-multicol><div class=wsite-multicol-table-wrap style=margin:0-15px>
- <table class=wsite-multicol-table>
- <tbody class=wsite-multicol-tbody>
- <tr class=wsite-multicol-tr>
- <td class=wsite-multicol-col style="width:50%;padding:0 15px">
- 
- 
-<div><div class="wsite-image wsite-image-border-none" style=padding-top:10px;padding-bottom:10px;margin-left:0;margin-right:0;text-align:center>
+<div style="display:block;font-size:90%"></div>
+</div></div></div><div class="hp-card hp-card-video"><div><div class="wsite-image wsite-image-border-none" style="padding-top:10px;padding-bottom:10px;margin-left:0;margin-right:0;text-align:center">
 <a>
-<img src="assets/4c5de2cb62b445d5.png" alt=Picture style=width:298;max-width:100%>
+<img src="assets/4c5de2cb62b445d5.png" alt="Picture" style="width:298;max-width:100%">
 </a>
-<div style=display:block;font-size:90%></div>
-</div></div>
-<div style=text-align:center><div style=height:10px;overflow:hidden></div>
-<a class="wsite-button wsite-button-small wsite-button-normal" href="https://www.youtube.com/watch?v=akYxTvv8ue0&amp;ab_channel=SMUInstituteofInnovation%26Entrepreneurship" target=_blank>
-<span class=wsite-button-inner>WATCH ON YOUTUBE</span>
+<div style="display:block;font-size:90%"></div>
+</div></div><div style="text-align:center"><div style="height:10px;overflow:hidden"></div>
+<a class="wsite-button wsite-button-small wsite-button-normal" href="https://www.youtube.com/watch?v=akYxTvv8ue0&amp;ab_channel=SMUInstituteofInnovation%26Entrepreneurship" target="_blank">
+<span class="wsite-button-inner">WATCH ON YOUTUBE</span>
 </a>
-<div style=height:10px;overflow:hidden></div></div>
- 
- </td> <td class=wsite-multicol-col style="width:50%;padding:0 15px">
- 
- 
-<div><div class="wsite-image wsite-image-border-none" style=padding-top:10px;padding-bottom:10px;margin-left:0px;margin-right:0px;text-align:center>
-<a href=https://news.smu.edu.sg/news/2024/03/12/smu-professor-sun-sun-lim-wins-asia-women-tech-leaders-award target=_blank>
-<img src=assets/3b598fc5de9c79df.png alt=Picture style=width:auto;max-width:100%>
+<div style="height:10px;overflow:hidden"></div></div></div><div class="hp-card"><div><div class="wsite-image wsite-image-border-none" style="padding-top:10px;padding-bottom:10px;margin-left:0px;margin-right:0px;text-align:center">
+<a href="https://news.smu.edu.sg/news/2024/03/12/smu-professor-sun-sun-lim-wins-asia-women-tech-leaders-award" target="_blank">
+<img src="assets/3b598fc5de9c79df.png" alt="Picture" style="width:auto;max-width:100%">
 </a>
-<div style=display:block;font-size:90%></div>
-</div></div>
- 
- </td> </tr>
- </tbody>
- </table>
-</div></div></div>
-<div class=paragraph>​<font size=4>With the world around us digitalising so rapidly, heralding transformations that are both subtle and dramatic, I am passionate about studying the social impact of technology.&nbsp; My research focuses on <strong>technology domestication</strong> by families and young people, <strong>AI ethics</strong> and the <strong>future of work</strong>.&nbsp;</font><br><br><font size=4>Most recently, I authored <em><a href="https://www.amazon.com/Transcendent-Parenting-Raising-Children-Communication/dp/0190664320/ref=tmm_pap_swatch_0?_encoding=UTF8&amp;qid=1567632432&amp;sr=1-1" target=_blank>Transcendent Parenting: Raising Children in the Digital Age</a></em>&nbsp;</font><font size=4>(Oxford University Press, 2020) and co-edited <em><a href="https://global.oup.com/academic/product/the-oxford-handbook-of-mobile-communication-and-society-9780190864385?cc=sg&amp;lang=en&amp;fbclid=IwAR2D-b2gjdtBmBJdQ6KT49ICQmnucTCgjhP9upodWNJhRGMMwMJ2zjWqssg#" target=_blank>The Oxford Handbook of Mobile Communication and Society</a></em>&nbsp;</font><font size=4>&nbsp;(Oxford University Press, 2020). My other books include <em><a href=https://www.springer.com/gp/book/9789401774390 target=_blank>Mobile Communication and the Family: Asian Experiences in Technology Domestication</a></em>&nbsp;</font><font size=4>&nbsp;(Springer, 2016) and <em><a href=https://www.amazon.com/Asian-Perspectives-Digital-Culture-Internationalizing/dp/113884232X target=_blank>Asian Perspectives on Digital Culture: Emerging Phenomena, Enduring Concepts</a></em>&nbsp;</font><font size=4>(Routledge, 2016).&nbsp;I am an honouree of the <a href=https://news.smu.edu.sg/news/2024/03/12/smu-professor-sun-sun-lim-wins-asia-women-tech-leaders-award target=_blank>Top 50 Asia Women Tech Leaders Award 2024</a> and the inaugural&nbsp;<a href=https://www.scs.org.sg/awards/about-sg100wit target=_blank>Singapore 100 Women in Tech </a>&nbsp;list .&nbsp; I am also Fellow of the International Communication Association ad the Singapore Computer Society.&nbsp;</font><br><br><font size=4>​I am a firm believer in translating academic research for societal benefit and frequently share my expert opinion in print, broadcast and online media via interviews and op-eds in leading outlets including <em>Wall Street Journal</em>, <em>New York Times</em>, <em>Bloomberg</em>,&nbsp;<em>Scientific&nbsp;American</em>, <em>La Tribune</em>, <em>Guardian</em>, <em>South China Morning Post</em> and <em>Channel NewsAsia</em>. I write a monthly technology column in Singapore's broadsheet, <em>The Straits Times</em>. From 2018-2020, I served as a Nominated Member of Parliament in the&nbsp;<a href=https://www.parliament.gov.sg/home target=_blank>13th Parliament of Singapore</a>&nbsp;where I advocated for clear guidelines governing the responsible use of AI, data sharing to promote societally-relevant research, greater support for women in tech and championed the enactment of digital rights for children.&nbsp;</font><br><font size=4>&nbsp;<br>I can be reached at&nbsp;<a href=mailto:sunsunlim@smu.edu.sg>sunsunlim@smu.edu.sg</a>&nbsp; and you can also visit my&nbsp;<a href=https://www.researchgate.net/profile/Sun_Sun_Lim target=_blank>ResearchGate&nbsp;</a>,​&nbsp;<a href=https://sutd.academia.edu/SunSunLim target=_blank>Academia</a>&nbsp;and&nbsp;<a href=https://orcid.org/0000-0002-7944-3116 target=_blank>ORCID</a>&nbsp;profile pages. &nbsp;​For my latest news, connect with me on&nbsp;<a href="https://www.linkedin.com/in/sun-sun-lim-4708a915?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BjzmBHrAZSIWmjCwdPHVP0Q%3D%3D" target=_blank>LinkedIn&nbsp;</a></font></div>
- 
- </td> </tr>
- </tbody>
- </table>
-</div></div></div>
-<div><div style=height:40px;overflow:hidden;width:100%></div>
-<hr class=styled-hr style=width:100%>
-<div style=height:40px;overflow:hidden;width:100%></div></div>
-<div><div class=wsite-multicol><div class=wsite-multicol-table-wrap style=margin:0-15px>
- <table class=wsite-multicol-table>
- <tbody class=wsite-multicol-tbody>
- <tr class=wsite-multicol-tr>
- <td class=wsite-multicol-col style="width:33.333333333333%;padding:0 15px">
- 
- 
-<div><div class="wsite-image wsite-image-border-border-width:0" style=padding-top:10px;padding-bottom:20px;margin-left:0px;margin-right:0px;text-align:center>
+<div style="display:block;font-size:90%"></div>
+</div></div></div></div></section><section class="hp-areas"><div class="hp-area"><div><div class="wsite-image wsite-image-border-border-width:0" style="padding-top:10px;padding-bottom:20px;margin-left:0px;margin-right:0px;text-align:center">
 <a>
-<img src="assets/bb2e049fbedc25a2.jpg" alt=Picture style=width:auto;max-width:100%>
+<img src="assets/bb2e049fbedc25a2.jpg" alt="Picture" style="width:auto;max-width:100%">
 </a>
-<div style=display:block;font-size:90%></div>
-</div></div>
-<h2 class=wsite-content-title style=text-align:center>Research</h2>
-<div class=paragraph style=text-align:left><font size=3>I study the social implications of technology domestication in micro-settings such as homes and workplaces, and macro-settings such as smart cities. I have authored more than 90 journal articles, books and book chapters . Research projects on which I have been Principal or co-Principal Investigator have received over $11 million in grant funding in total. I serve on the editorial boards of thirteen journals and two book series.&nbsp;</font></div>
- 
- </td> <td class=wsite-multicol-col style="width:32.374866879659%;padding:0 15px">
- 
- 
-<div><div class="wsite-image wsite-image-border-border-width:0" style=padding-top:30px;padding-bottom:40px;margin-left:0px;margin-right:0px;text-align:center>
+<div style="display:block;font-size:90%"></div>
+</div></div><h2 class="wsite-content-title" style="text-align:center">Research</h2><div class="paragraph" style="text-align:left"><font size="3">I study the social implications of technology domestication in micro-settings such as homes and workplaces, and macro-settings such as smart cities. I have authored more than 90 journal articles, books and book chapters . Research projects on which I have been Principal or co-Principal Investigator have received over $11 million in grant funding in total. I serve on the editorial boards of thirteen journals and two book series.&nbsp;</font></div></div><div class="hp-area"><div><div class="wsite-image wsite-image-border-border-width:0" style="padding-top:30px;padding-bottom:40px;margin-left:0px;margin-right:0px;text-align:center">
 <a>
-<img src="assets/9506269c1b473069.jpg" alt=Picture style=width:303;max-width:100%>
+<img src="assets/9506269c1b473069.jpg" alt="Picture" style="width:303;max-width:100%">
 </a>
-<div style=display:block;font-size:90%></div>
-</div></div>
-<h2 class=wsite-content-title style=text-align:center>Service</h2>
-<div class=paragraph style=text-align:left><font size=3>I serve actively in public bodies where my research helps to inform policy formulation and public education. I serve on the Social Science Research Council, Singapore Environment Council and Media Literacy Council. I am also active in professional associations including the International Communication Association, the Association of Internet Researchers and the Singapore Computer Society as Vice President of the Women in Technology Chapter. From 2018-2020, I served as a Nominated Member of Parliament in the 13th Parliament of Singapore.&nbsp;</font></div>
- 
- </td> <td class=wsite-multicol-col style="width:34.291799787008%;padding:0 15px">
- 
- 
-<div><div class="wsite-image wsite-image-border-none" style=padding-top:30px;padding-bottom:30px;margin-left:0px;margin-right:0px;text-align:center>
+<div style="display:block;font-size:90%"></div>
+</div></div><h2 class="wsite-content-title" style="text-align:center">Service</h2><div class="paragraph" style="text-align:left"><font size="3">I serve actively in public bodies where my research helps to inform policy formulation and public education. I serve on the Social Science Research Council, Singapore Environment Council and Media Literacy Council. I am also active in professional associations including the International Communication Association, the Association of Internet Researchers and the Singapore Computer Society as Vice President of the Women in Technology Chapter. From 2018-2020, I served as a Nominated Member of Parliament in the 13th Parliament of Singapore.&nbsp;</font></div></div><div class="hp-area"><div><div class="wsite-image wsite-image-border-none" style="padding-top:30px;padding-bottom:30px;margin-left:0px;margin-right:0px;text-align:center">
 <a>
-<img src="assets/064014162b198121.jpg" alt=Picture style=width:305;max-width:100%>
+<img src="assets/064014162b198121.jpg" alt="Picture" style="width:305;max-width:100%">
 </a>
-<div style=display:block;font-size:90%></div>
-</div></div>
-<h2 class=wsite-content-title style=text-align:center>Teaching</h2>
-<div class=paragraph><font size=3>I have taught a wide range of undergraduate and graduate courses including </font>&nbsp;<font size=3>Theorizing Society, the Self, and Culture</font>,&nbsp;<font size=3>Social Psychology of New Media, Mobility &amp; New Media and Social Media &amp; Society. I have won eight awards for excellent teaching at both university and faculty level. Notably, I won the NUS FASS Teaching Excellence Innovation Award for my flipped classroom teaching. I have supervised many graduate students at Master's and PhD levels, and welcome inquiries from prospective students.&nbsp;</font></div>
- 
- </td> </tr>
- </tbody>
- </table>
-</div></div></div>
+<div style="display:block;font-size:90%"></div>
+</div></div><h2 class="wsite-content-title" style="text-align:center">Teaching</h2><div class="paragraph"><font size="3">I have taught a wide range of undergraduate and graduate courses including </font>&nbsp;<font size="3">Theorizing Society, the Self, and Culture</font>,&nbsp;<font size="3">Social Psychology of New Media, Mobility &amp; New Media and Social Media &amp; Society. I have won eight awards for excellent teaching at both university and faculty level. Notably, I won the NUS FASS Teaching Excellence Innovation Award for my flipped classroom teaching. I have supervised many graduate students at Master's and PhD levels, and welcome inquiries from prospective students.&nbsp;</font></div></div></section></div>
 </div>
 </div>
  
